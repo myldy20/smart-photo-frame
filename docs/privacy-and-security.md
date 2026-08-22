@@ -13,9 +13,11 @@ A Google Photos shared-album URL should be treated as a bearer secret: anyone wi
 
 The server keeps the album URL only in `/opt/photoframe/.env`. The collector deliberately does not copy that URL into the public source tree.
 
-## Before publishing build photos
+## Before publishing build photos or CAD
 
-Check EXIF/GPS metadata and visible background details. Exported documentation images should preferably have location metadata stripped.
+Check EXIF/GPS metadata and visible background details. Exported documentation images should preferably have location metadata stripped. CAD export headers should also be checked for author, organization, filesystem paths or other personal metadata.
+
+The build photos currently committed under `docs/images/` were re-encoded without EXIF/GPS metadata. The published STEP bundle was checked for personal author/organization data before publication.
 
 ## If a secret was ever committed
 

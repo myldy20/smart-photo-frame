@@ -1,3 +1,8 @@
 # Build photos
 
-Photos of the finished frame will be added here. Strip EXIF/GPS metadata before committing them to the public repository.
+These are the finished-build photos used by the public README:
+
+- `finished-front.jpg` — assembled frame showing the e-paper display
+- `finished-back.jpg` — rear enclosure, kickstand and USB-C access
+
+The repository copies were re-encoded before publication and contain no EXIF/GPS metadata.

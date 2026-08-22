@@ -14,3 +14,10 @@
 - Photo mode uses overlay date/battery badges instead of a permanent footer
 - larger, bold physical-panel typography
 - deep-sleep ESP32-S3 firmware with button wake and nightly refresh
+
+### Hardware/documentation
+
+- added finished front/rear build photographs
+- added editable four-part enclosure STEP source bundle
+- documented the tested enclosure hardware and complete small-parts BOM
+- publication assets sanitized to avoid EXIF/GPS or private runtime configuration

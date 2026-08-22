@@ -1,10 +1,15 @@
 # Smart Photo Frame
 
-A battery-powered 5.65-inch seven-colour e-paper photo frame built around an ESP32-S3 and a small self-hosted image server.
+A battery-powered 5.65-inch seven-colour e-paper photo frame built around an ESP32-S3, a 3D-printed enclosure and a small self-hosted image server.
+
+<p align="center">
+  <img src="docs/images/finished-front.jpg" width="48%" alt="Finished Smart Photo Frame, front">
+  <img src="docs/images/finished-back.jpg" width="48%" alt="Finished Smart Photo Frame, rear enclosure and kickstand">
+</p>
 
 The ESP32 stays deliberately simple: it wakes, asks the server for one panel-native 600×448 frame, verifies its CRC, refreshes the display, and returns to deep sleep. All expensive work — image discovery, metadata, cropping, portrait layout and seven-colour rendering — happens on the server.
 
-> Current software: **v0.4.2**. Enclosure STL files and finished-build photos are intentionally left as placeholders for now.
+> Current software: **v0.4.2**. Editable STEP enclosure sources are included. STL exports can be added later.
 
 ## What it does
 
@@ -63,6 +68,28 @@ Wikimedia Commons ──────────┘                    |
                                               deep sleep
 ```
 
+## Hardware
+
+The tested build uses:
+
+| Part | Quantity / notes |
+|---|---|
+| Waveshare / Good Display 5.65" seven-colour ACeP e-paper | 1, 600×448, GDEP0565D90 / AB1024 |
+| ESP32-S3 N16R8 development board | 1, 16 MB flash + 8 MB OPI PSRAM |
+| 1S Li-ion/LiPo battery | 1 |
+| 5 V buck-boost converter | 1 |
+| PCB-mounted USB-C connector / breakout | 1 |
+| Tactile push buttons | 3 |
+| 5 mm status LED | 1 |
+| Round magnets | 8 × 4 mm diameter × 2 mm |
+| M2 screws | 4 × M2 × 6–10 mm |
+| Battery divider | 220 kΩ + 100 kΩ + 100 nF |
+| LED series resistor | 1, choose for the LED/current used |
+
+Full wiring and board settings are in [docs/hardware.md](docs/hardware.md).
+
+The enclosure is split into **outer frame**, **inner frame**, **back** and **stand**. Editable STEP sources are provided in [hardware/enclosure](hardware/enclosure/); STL exports can be added alongside them later.
+
 ## Repository layout
 
 ```text
@@ -70,9 +97,9 @@ firmware/smart_photo_frame/   ESP32-S3 firmware + private config example
 server/                       FastAPI backend, renderer and source collectors
 server/systemd/               service + periodic source-sync timer
 scripts/                      install and cleanup helpers
-docs/hardware.md              wiring, board settings and battery divider
-hardware/enclosure/           future STL/source files
-docs/images/                  future build photos
+docs/hardware.md              wiring, board settings and BOM
+docs/images/                  sanitized finished-build photos
+hardware/enclosure/           editable enclosure STEP sources
 ```
 
 ## Server setup
@@ -154,6 +181,8 @@ Same mode/action selection, but returns PNG for browser tuning. `stage=prepared`
 This project is intentionally structured so that the public repository contains **no personal album URL, Wi-Fi credentials, OAuth credentials, local runtime database or private photos**.
 
 Treat a Google Photos shared-album URL as a secret bearer link. See [docs/privacy-and-security.md](docs/privacy-and-security.md) before publishing forks, config files or build photos.
+
+The finished-build photos in this repository were re-encoded without EXIF/GPS metadata before publication.
 
 ## Cleanup after development
 
