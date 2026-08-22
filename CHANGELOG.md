@@ -18,6 +18,6 @@
 ### Hardware/documentation
 
 - added finished front/rear build photographs
-- added editable four-part enclosure STEP source bundle
+- added editable four-part enclosure STEP sources (XZ-compressed in-repo)
 - documented the tested enclosure hardware and complete small-parts BOM
 - publication assets sanitized to avoid EXIF/GPS or private runtime configuration

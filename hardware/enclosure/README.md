@@ -7,17 +7,19 @@ The finished frame uses a four-part 3D-printed enclosure:
 - `back`
 - `stand`
 
-Editable CAD sources are included as:
-
-- [`enclosure-step-sources.zip`](enclosure-step-sources.zip)
-
-The archive contains:
+Editable CAD sources are included directly in this directory, XZ-compressed to keep the public repository small:
 
 ```text
-stand.step
-back.step
-outer_frame.step
-inner_frame.step
+stand.step.xz
+back.step.xz
+outer_frame.step.xz
+inner_frame.step.xz
+```
+
+After decompression they are ordinary editable STEP files. On a system with `xz` installed:
+
+```bash
+xz -dk *.step.xz
 ```
 
 STEP is kept as the primary editable source format. STL exports can be added later for one-click printing without replacing the editable sources.
