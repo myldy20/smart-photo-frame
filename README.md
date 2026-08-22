@@ -3,8 +3,8 @@
 A battery-powered 5.65-inch seven-colour e-paper photo frame built around an ESP32-S3, a 3D-printed enclosure and a small self-hosted image server.
 
 <p align="center">
-  <img src="docs/images/finished-front.jpg" width="48%" alt="Finished Smart Photo Frame, front">
-  <img src="docs/images/finished-back.jpg" width="48%" alt="Finished Smart Photo Frame, rear enclosure and kickstand">
+  <img src="docs/images/build-front.jpg" width="48%" alt="Finished Smart Photo Frame, front">
+  <img src="docs/images/build-back.jpg" width="48%" alt="Finished Smart Photo Frame, rear enclosure and kickstand">
 </p>
 
 The ESP32 stays deliberately simple: it wakes, asks the server for one panel-native 600×448 frame, verifies its CRC, refreshes the display, and returns to deep sleep. All expensive work — image discovery, metadata, cropping, portrait layout and seven-colour rendering — happens on the server.
