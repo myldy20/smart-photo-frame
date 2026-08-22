@@ -1,0 +1,10 @@
+{
+  "name": "smart-photo-frame-shared-album-helper",
+  "private": true,
+  "version": "0.4.2",
+  "description": "Private runtime dependencies for the Google Photos shared-album collector",
+  "dependencies": {
+    "@marcus5914/google-photos-album-image-url-fetch": "1.1.0",
+    "node": "22.18.0"
+  }
+}

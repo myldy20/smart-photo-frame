@@ -1,0 +1,45 @@
+# Secrets / personal configuration
+.env
+.env.*
+!.env.example
+config.h
+secrets.h
+*.pem
+*.key
+
+# Runtime data and private media
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+media/
+cache/
+view_cache/
+state.json
+google_tokens.json
+google_device.json
+google_sources.json
+
+# Python / Node
+.venv/
+__pycache__/
+*.py[cod]
+node_modules/
+npm-debug.log*
+
+# IDE / OS
+.DS_Store
+.idea/
+.vscode/
+
+# Build output
+build/
+dist/
+*.bin
+*.elf
+*.map
+
+# Local logs and backups
+*.log
+*.bak
+*.bak.*
+*.cleanup-backup

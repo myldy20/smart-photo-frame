@@ -1,0 +1,11 @@
+[Unit]
+Description=Smart Photo Frame source sync
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=__USER__
+WorkingDirectory=/opt/photoframe
+Environment=PYTHONUNBUFFERED=1
+ExecStart=/opt/photoframe/.venv/bin/python /opt/photoframe/sync_sources.py all

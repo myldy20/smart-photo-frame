@@ -1,0 +1,11 @@
+[Unit]
+Description=Refresh Smart Photo Frame media sources
+
+[Timer]
+OnBootSec=3min
+OnUnitActiveSec=6h
+RandomizedDelaySec=10min
+Persistent=true
+
+[Install]
+WantedBy=timers.target
